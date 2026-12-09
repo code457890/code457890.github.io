@@ -247,32 +247,6 @@ ul.msl.blur{filter:blur(7px);user-select:none}
 
 @media(max-width:620px){.hdr-r{margin-right:130px}.lg h1{font-size:30px}}
 
-/* ===== Print styles ===== */
-@media print{
-  *{background:transparent!important;color:#000!important;box-shadow:none!important}
-  body{background:#fff!important;font-size:12px;line-height:1.4;padding:0}
-  .wrap{max-width:none;margin:0}
-  header.top,#pomo,#login,.tabs,.btn,.seg button,.tally,.userchip,.aichip,.bdg,.pill,.hdr-r,.garden,.gkey,.steps,.tiles,.tbl,.hm,.cormms,.gwrap,.meter,.stack,.rating,.banner,.loading,.note,.selfmark label,.spec-sec summary{display:none!important}
-  .card{border:none;padding:0;margin:10px 0;page-break-inside:avoid}
-  .qcard,.tile{break-inside:avoid;border:1px solid #000}
-  .qtext,.msl li,.pts li,.result,.score,.num{font-size:12px;line-height:1.4}
-  .result{page-break-inside:avoid}
-  a[href^="#"]{display:none}
-  .no-print{display:none!important}
-  .print-only{display:block!important}
-  h2{font-size:18px;margin-top:20px;page-break-before:always}
-  h3{font-size:15px;margin-top:14px}
-  table.data{font-size:11px}
-  table.data th,table.data td{padding:3px 6px}
-  ul{padding-left:20px}
-  li{margin-bottom:3px}
-  .pomo,.pill,.userchip,.aichip{display:none!important}
-}
-.print-btn{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600;font-size:13px;min-height:40px;margin:6px 6px 0 0;display:inline-flex;align-items:center;gap:6px}
-.print-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
-.print-btn:active{background:var(--accent);color:var(--accent-ink)}
-.print-icon{width:16px;height:16px;display:inline-block;fill:currentColor}
-
 </style>
 <div id="pomo" aria-label="Pomodoro focus timer">
   <button class="pill-btn" id="pomoToggle" aria-expanded="false" aria-controls="pomoPanel" title="Focus timer">
@@ -298,21 +272,8 @@ ul.msl.blur{filter:blur(7px);user-select:none}
 
 <div id="login" role="dialog" aria-modal="true" aria-label="Sign in"></div>
 
-<!-- ===== Always-visible header (shows even if server is down) ===== -->
-<div class="wrap" style="max-width:1100px;margin:0 auto;padding:24px 16px 12px;text-align:center">
-  <h1 style="font-family:'Bricolage Grotesque','Inter',system-ui,sans-serif;font-size:32px;letter-spacing:-.02em;margin:0 0 8px">Recall Lab</h1>
-  <p style="font-size:16px;color:var(--muted);margin:0 0 16px">Edexcel IGCSE Biology revision — AI marking via your own server</p>
-  <div id="topStatus" style="background:#B42318;color:#fff;padding:12px 16px;border-radius:8px;margin-bottom:8px;display:inline-block;font-size:14px;font-weight:700;border:2px solid #7A150C">
-    NOT CONNECTED — Recall Lab server not reachable at <span id="topServerUrl" style="font-family:monospace"></span>. Contact Mr Andradae.
-  </div>
-  <div id="topOk" style="background:var(--good-soft);color:var(--good);padding:10px 16px;border-radius:8px;margin-bottom:8px;display:none;font-size:14px;font-weight:600">
-    ✅ Connected to Recall Lab server at <span id="topServerOkUrl" style="font-family:monospace"></span> — AI marking ready.
-  </div>
-  <p style="color:var(--muted);font-size:13px;margin-top:10px">Sign in below to start revising.</p>
-</div>
-
 <div class="wrap" id="app" hidden>
-  <header class="top">
+<header class="top">
   <h1 class="brand">Recall Lab <small>Edexcel IGCSE Biology</small></h1>
   <div class="hdr-r">
     <button class="userchip" id="userChip" title="Switch pupil or sign out"><span class="av" id="userAv"></span><span id="userName"></span><span class="sw">Switch</span></button>
@@ -333,13 +294,12 @@ ul.msl.blur{filter:blur(7px);user-select:none}
   <h3>AI marking: where it works</h3>
   <p id="aiStatus" class="muted" style="margin:0 0 6px"></p>
   <ul>
-    <li><strong>Make sure the Recall Lab server is running</strong> on your server PC. The chip turns green when it can reach it.</li>
-    <li>Press <strong>Mark my answer</strong> to send your typed or handwritten answer to the server for marking by Ollama AI.</li>
-    <li><strong>Handwriting</strong> needs images enabled (the chip says "full"). If it only says "typing only", type your answer instead.</li>
-    <li>It works from any page that can reach your server IP—no Claude account needed.</li>
-    <li>Marking goes to your own Ollama model on the server. AI marks are a revision guide, not an official grade.</li>
+    <li><strong>Open this page from its link inside Claude</strong> (claude.ai or the Claude app) while signed in. That is the only place the marker can run.</li>
+    <li>The first time you press <strong>Mark my answer</strong>, Claude asks permission. Choose <strong>Allow</strong>. If you decline, it stays off until you reload the page.</li>
+    <li><strong>Handwriting</strong> needs a view that can send images (the chip turns green). If it only says "typing only", type your answer instead.</li>
+    <li>It does <strong>not</strong> work in a downloaded copy, a school website or Teams. There you still get hints and can self-mark against the mark scheme.</li>
+    <li>Marking uses the signed-in person's own Claude usage. AI marks are a revision guide, not an official grade.</li>
   </ul>
-  <p style="margin-top:10px;font-size:13px;color:var(--muted)"><strong>Problems? Contact Mr Andradae</strong> for help with the server or AI marking.</p>
 </section>
 
 <!-- ============ COVER & RECALL ============ -->
@@ -430,61 +390,7 @@ const el=(t,a={},...kids)=>{const e=document.createElement(t);for(const[k,v]of O
 const mk=pf=>({get(k,d){try{const v=localStorage.getItem(pf+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(pf+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(pf+k)}catch(e){}}});
 const gst=mk('recalllab:g:');let store=mk('recalllab:p:none:');
 const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-
-/* ---- Print helper ---- */
-function printSection(title){
-  const win=window.open('', '_blank', 'width=800,height=900');
-  const css=Array.from(document.styleSheets).filter(s=>!s.href).map(s=>{
-    try{return Array.from(s.cssRules||[]).map(r=>r.cssText).join('\n')}catch(e){return ''}
-  }).join('\n');
-  const content=document.getElementById('printContent');
-  const html=`
-    <!doctype html><html><head><meta charset="utf-8"><title>${title}</title>
-    <style>${css}@media print{body{background:#fff;color:#000} .no-print{display:none} .print-only{display:block} .card{border:1px solid #000;page-break-inside:avoid} h2{page-break-before:always}}</style>
-    </head><body>${content?content.innerHTML:''}</body></html>`;
-  win.document.open();
-  win.document.write(html);
-  win.document.close();
-  win.focus();
-  setTimeout(()=>{win.print();win.close()},500);
-}
-function setupPrintTarget(){
-  let pt=document.getElementById('printContent');
-  if(!pt){pt=el('div',{id:'printContent',style:'display:none'});document.body.append(pt)}
-  return pt;
-}
-
 let me=null,current=null;
-
-/* ===== Recall Lab server config (CHANGE THESE to your server PC IP + secret key) ===== */
-const RECALL_SERVER='http://YOUR_SERVER_IP:8080';
-const API_KEY='CHANGE_THIS_TO_YOUR_SECRET_KEY';
-
-/* ===== Microsoft Entra ID (Azure AD) auth config ===== */
-/* Register an app at https://portal.azure.com -> Microsoft Entra ID -> App registrations */
-/* Set Redirect URI to: https://your-pages-project.pages.dev/  (or http://localhost for testing) */
-const MS_AUTH={
-  clientId:'CHANGE_TO_YOUR_AZURE_CLIENT_ID',   // Application (client) ID from Azure portal
-  tenantId:'CHANGE_TO_YOUR_AZURE_TENANT_ID',   // Directory (tenant) ID from Azure portal
-  redirectUri:window.location.origin           // Auto-detects your page URL
-};
-
-async function serverJson(path,body){
-  const resp=await fetch(RECALL_SERVER+path,{
-    method:'POST',headers:{'Content-Type':'application/json','X-Api-Key':API_KEY},body:JSON.stringify(body)
-  });
-  if(!resp.ok){const t=await resp.text();throw new Error('Server '+resp.status+': '+t);}
-  return resp.json();
-}
-async function imageToBase64(img){
-  const c=document.createElement('canvas');
-  if(img instanceof Blob){const url=URL.createObjectURL(img);const b=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.src=url;});URL.revokeObjectURL(url);c.width=b.naturalWidth;c.height=b.naturalHeight;}
-  else{c.width=img.naturalWidth||img.width;c.height=img.naturalHeight||img.height;}
-  c.getContext('2d').drawImage(img,0,0);
-  return c.toDataURL('image/png').split(',')[1];
-}
-async function imagesToBase64(imgs){if(!imgs||!imgs.length)return undefined;return Promise.all(imgs.map(imageToBase64));}
-
 /* ---------------- tabs ---------------- */
 const VIEWS={cover:'#viewCover',exam:'#viewExam',paper:'#viewPaper',spec:'#viewSpec',prog:'#viewProg',teacher:'#viewTeacher',q:'#viewQ'};
 const TABID={cover:'#tabCover',exam:'#tabExam',paper:'#tabPaper',spec:'#tabSpec',prog:'#tabProg',teacher:'#tabTeacher'};
@@ -525,9 +431,9 @@ function genericQ(r,i){return{question:'Write down everything you remember from 
 function drawRegions(){
   const layer=$('#regLayer');layer.innerHTML='';
   cover.regions.forEach((r,i)=>{
-    const d=el('div',{class:'reg '+r.state+(r.res?' res-'+r.res:'')+(cover.sel===r.id?' sel':''),style:'left:'+r.x*100+'%;top:'+r.y*100+'%;width:'+r.w*100+'%;height:'+r.h*100+'%','data-id':r.id});
+    const d=el('div',{class:'reg '+r.state+(r.res?' res-'+r.res:'')+(cover.sel===r.id?' sel':''),style:`left:${r.x*100}%;top:${r.y*100}%;width:${r.w*100}%;height:${r.h*100}%`,'data-id':r.id});
     if(r.state==='idle')d.append(el('span',{class:'badge'},(i+1)+' · '+r.secs+'s'));
-    if(r.state==='running'){const rem=Math.max(0,r.secs-(Date.now()-r.t0)/1000);d.append(el('span',{class:'badge'},(i+1)+' · '+Math.ceil(rem)+'s'),el('span',{class:'bar',style:'width:'+(100*rem/r.secs)+'%'}))}
+    if(r.state==='running'){const rem=Math.max(0,r.secs-(Date.now()-r.t0)/1000);d.append(el('span',{class:'badge'},(i+1)+' · '+Math.ceil(rem)+'s'),el('span',{class:'bar',style:`width:${100*rem/r.secs}%`}))}
     if(r.state==='waiting')d.append(el('span',{class:'badge'},(i+1)+' · waiting'));
     if(r.state==='covered'){d.append(el('span',{class:'qt'},el('b',{},'Q'+(i+1)+' '),r.q?r.q.question:'Tap for a recall question'));d.setAttribute('role','button');d.setAttribute('aria-label','Open question for box '+(i+1))}
     if(r.state==='peek'&&r.res)d.append(el('span',{class:'badge'},(i+1)+' · '+({g:'full marks',o:'some marks',r:'no marks'})[r.res]));
@@ -608,7 +514,7 @@ function setQStat(t){$('#qStat').textContent=t}
 async function prepQuestions(manual){
   if(cover.isSample){if(manual)setQStat('The sample notes already have questions. Use your own photo to have questions written from your notes.');return}
   if(!cover.regions.length){if(manual)setQStat('Highlight some boxes first.');return}
-  if(!aiAvail){if(manual||cover.autoQ)setQStat('AI is not available. Check the Recall Lab server is running at '+RECALL_SERVER+'. Each covered box will show a recall prompt.');return}
+  if(!sampleFn){if(manual||cover.autoQ)setQStat('AI is not available in this view, so each covered box will show a recall prompt and you check yourself. Open the page from its link inside Claude for written questions.');return}
   const key=cover.regions.map(r=>[r.x,r.y,r.w,r.h].map(v=>v.toFixed(3)).join(',')).join('|')+'|'+cover.topic;
   if(!manual&&key===cover.key&&cover.regions.every(r=>r.q))return;
   if(cover.prepBusy)return;
@@ -618,24 +524,14 @@ async function prepQuestions(manual){
     if(imgLimit&&imgMax>regs.length){blobs.push(await cropBlob({x:0,y:0,w:1,h:1},900));withPage=true}
     const room=imgLimit?imgMax-blobs.length:0;const usable=regs.slice(0,room);
     for(const r of usable)blobs.push(await cropBlob(r,900));
-    const b64s=await imagesToBase64(blobs);
-    const topic=cover.topic||'your notes';
-    let n=0;
-    for(let i=0;i<usable.length;i++){
-      try{
-        const o=await serverJson('/api/ai/question',{topic:topic,images:[b64s[i]]});
-        const r=usable[i];
-        const pts=(o.points||[]).map(String).filter(Boolean);
-        if(!pts.length)continue;
-        r.q={question:String(o.question||''),marks:Math.max(1,Math.min(4,Math.round(+o.marks||pts.length))),points:pts,hint:String(o.hint||'Think about the key idea in this box.')};
-        n++;
-      }catch(e){/* skip this box */ }
-    }
-    if(withPage&&n===0){/* page image was sent but no questions; try per-box without page */ }
-    if(o&&o.topic&&!cover.topic){cover.topic=String(o.topic).slice(0,80);$('#topicIn').value=cover.topic}
+    const areas=AREAS.map(a=>a.id+': '+a.n).join('; ');
+    const prompt=`You are a Biology teacher preparing retrieval questions for a Year 10-11 student revising Pearson Edexcel International GCSE Biology (4BI1).${imgLimit?` The attached images are: ${withPage?'first the whole page of the student\'s handwritten notes, then ':''}${usable.length} highlighted box${usable.length===1?'':'es'} (in order, box 1 to box ${usable.length}) that the student is about to hide and recall.`:' You cannot see the notes, so write general recall questions.'} ${cover.topic?'The student says the page is about: '+cover.topic+'.':'Work out the topic of the page from the images.'}\n\nFor each of the ${regs.length} box${regs.length===1?'':'es'} write ONE exam-style question (1 to 4 marks, using a command word such as State, Describe or Explain) that tests the specific content hidden in that box and fits the page topic. It must not be answerable by copying one sentence. Write a mark scheme with one point per mark using correct biology (correct any errors in the notes), and a short hint that does not give the answer away.${regs.length>usable.length?` Boxes ${usable.length+1} to ${regs.length} cannot be seen: write a general question on the page topic for each.`:''}\n\nAlso give the page topic and the best matching specification area id from this list (or null): ${areas}.\n\nReply with ONLY JSON: {"topic": string, "area_id": string|null, "boxes": [{"box": number, "question": string, "marks": number, "points": [string], "hint": string}]}`;
+    const o=await sampleFn.json(prompt,{images:blobs.length?blobs:undefined,modelTier:'default',cache:false});
+    let n=0;(o.boxes||[]).forEach(b=>{const r=regs[(+b.box||0)-1];if(!r||!b.question)return;const pts=(b.points||[]).map(String).filter(Boolean);if(!pts.length)return;r.q={question:String(b.question),marks:Math.max(1,Math.min(4,Math.min(Math.round(+b.marks||pts.length),pts.length))),points:pts,hint:String(b.hint||'Think about the key idea in this box.')};n++});
+    if(o.topic&&!cover.topic){cover.topic=String(o.topic).slice(0,80);$('#topicIn').value=cover.topic}
     cover.key=key;
-    setQStat(n?`Questions ready for ${n} of ${regs.length} box${regs.length===1?'':'es'}`+'. They appear on the boxes when they cover.':'No questions came back. The boxes will show a recall prompt instead.');
-  }catch(e){setQStat('Could not write questions this time. The boxes will show a recall prompt instead.');}
+    setQStat(n?`Questions ready for ${n} of ${regs.length} box${regs.length===1?'':'es'}`+(o.topic?`. Page topic: ${String(o.topic).slice(0,60)}`+(o.area_id&&AREA[o.area_id]?` (${AREA[o.area_id].n})`:''):'')+'. They appear on the boxes when they cover.':'No questions came back. The boxes will show a recall prompt instead.');
+  }catch(e){setQStat((e&&e.code&&ERR[e.code])||'Could not write questions this time. The boxes will show a recall prompt instead.')}
   cover.prepBusy=false;$('#prepQ').disabled=false;drawRegions();renderPop();
 }
 $('#prepQ').onclick=()=>prepQuestions(true);
@@ -653,7 +549,7 @@ function renderPop(){
   host.append(el('div',{class:'qhead'},el('span',{class:'pill'},'Box '+(i+1)),el('span',{class:'pill hl'},q.marks+' mark'+(q.marks>1?'s':'')),cover.topic?el('span',{class:'muted',style:'font-size:12px'},cover.topic):'',el('button',{class:'btn ghost mini',style:'margin-left:auto',onclick:()=>{cover.pop=null;renderPop()},'aria-label':'Close question'},'Close')),
     el('p',{class:'qtext'},q.question));
   const ta=el('textarea',{placeholder:'Type your answer, or write it on paper first…','aria-label':'Your answer for box '+(i+1)});ta.value=r.ans||'';ta.oninput=()=>r.ans=ta.value;host.append(ta);
-  const canAI=aiAvail&&(q.points.length||(q.generic&&imgLimit));
+  const canAI=!!sampleFn&&(q.points.length||(q.generic&&imgLimit));
   const row=el('div',{class:'row',style:'margin-top:8px'},
     el('button',{class:'btn primary',disabled:(canAI&&!r.busy)?null:'',onclick:()=>markBox(r,q,i)},canAI?'Mark my answer':'AI marking not available'),
     el('button',{class:'btn',onclick:()=>{r.hints=(r.hints||0)+1;renderPop()}},'Hint'),
@@ -662,7 +558,7 @@ function renderPop(){
   if(r.busy)host.append(el('div',{class:'loading',style:'margin-top:8px'},el('span',{class:'dots'},el('i'),el('i'),el('i')),'Marking…'));
   if(r.hints){const hs=[q.hint,q.points.length?'Aim for '+q.points.length+' separate point'+(q.points.length>1?'s':'')+'.':'Cover what, where and why.'];host.append(el('div',{class:'hint',style:'margin-top:8px'},el('strong',{},'Hint: '),hs[Math.min(r.hints-1,1)]))}
   if(r.msg){host.append(el('div',{class:'banner'},r.msg));r.msg=null}
-  if(r.sc&&r.sc.fb){const c=el('div',{style:'margin-top:8px'},el('div',{class:'score'},el('div',{class:'num '+scol(r.sc.g,r.sc.m),style:'font-size:30px'},r.sc.g+'/'+r.sc.m),el('div',{class:'meter'},el('i',{style:'width:'+(100*r.sc.g/r.sc.m)+'%'}))),el('p',{style:'margin:6px 0 0;font-size:14px'},r.sc.fb));host.append(c)}
+  if(r.sc&&r.sc.fb){const c=el('div',{style:'margin-top:8px'},el('div',{class:'score'},el('div',{class:'num '+scol(r.sc.g,r.sc.m),style:'font-size:30px'},r.sc.g+'/'+r.sc.m),el('div',{class:'meter'},el('i',{style:`width:${100*r.sc.g/r.sc.m}%`}))),el('p',{style:'margin:6px 0 0;font-size:14px'},r.sc.fb));host.append(c)}
   if(!r.sc||!r.sc.fb){host.append(el('p',{class:'muted',style:'font-size:12px;margin:10px 0 4px'},'Checked it yourself? Peek, then rate how you did:'),el('div',{class:'row'},
     ...[['g','Got it all'],['o','Some of it'],['r','Missed it']].map(([k,l])=>el('button',{class:'btn mini '+(r.res===k?'primary':''),onclick:()=>{const g=k==='g'?q.marks:k==='o'?Math.max(1,Math.floor(q.marks/2)):0;r.res=k;r.sc={g,m:q.marks};recordBox(g,q.marks);drawRegions();renderPop()}},l))))}
   if(q.points.length&&(r.state==='peek'||r.res))host.append(el('details',{style:'margin-top:8px'},el('summary',{style:'cursor:pointer;font-weight:600;font-size:13px'},'Mark scheme'),el('ul',{style:'margin:6px 0 0;padding-left:20px;font-size:13px'},...q.points.map(p=>el('li',{},p)))));
@@ -672,11 +568,8 @@ async function markBox(r,q,i){
   r.busy=true;renderPop();
   try{
     let blobs;if(q.generic){blobs=[await cropBlob(r,1000)]}
-    const b64s=blobs?await imagesToBase64(blobs):undefined;
-    const o=await serverJson('/api/ai/mark',{
-      question:q.question,markScheme:q.points?q.points.join('\n'):'',
-      answer:a,marks:q.marks,images:b64s
-    });
+    const prompt=`You are a careful, kind examiner for Pearson Edexcel International GCSE Biology (4BI1). Mark a Year 10-11 student's recall answer. One mark per creditworthy point, accept equivalent wording, do not credit vague or contradictory statements, never award more than ${q.marks}.\n\nQUESTION (${q.marks} marks): ${q.question}\n\n${q.generic?'The attached image is the student\'s original note for this box. Judge the answer against what it shows, correcting any biology errors in the note.':'MARK SCHEME POINTS:\n'+q.points.map((p,k)=>(k+1)+'. '+p).join('\n')}\n\nSTUDENT ANSWER:\n${a}\n\nReply with ONLY JSON: {"marks": number, "feedback": "2 short encouraging sentences saying what was good and what was missing, without copying the mark scheme"}`;
+    const o=await sampleFn.json(prompt,{images:blobs,modelTier:'quick',cache:false});
     const g=Math.max(0,Math.min(q.marks,Math.round(+o.marks||0)));r.sc={g,m:q.marks,fb:String(o.feedback||'').slice(0,400)||'Marked.'};r.res=g>=q.marks?'g':g>0?'o':'r';recordBox(g,q.marks);
   }catch(e){r.msg=errText(e)}
   r.busy=false;drawRegions();renderPop();
@@ -786,7 +679,7 @@ Q.forEach(q=>{q.t=QAREA[q.id]||q.t});
 
 let progress={},papers=[],activePaper=null,lastFinished=null,confirmAbandon=false,log=[],rag={};
 function loadState(){progress=store.get('progress',{});papers=store.get('papers',[]);activePaper=store.get('activePaper',null);log=store.get('log',[]);rag=store.get('rag',{});lastFinished=null;confirmAbandon=false;target=store.get('target',null)}
-let filt={sec:'all',area:'all',cat:'all',st:'all'},aiAvail=false,imgLimit=true,imgMax=5,aiState='checking';
+let filt={sec:'all',area:'all',cat:'all',st:'all'},aiAvail=null,sampleFn=null,imgLimit=false,imgMax=1,aiState='checking';
 const AREA=Object.fromEntries(AREAS.map(a=>[a.id,a]));
 const secOf=q=>SECTIONS.find(s=>s.id===(AREA[q.t]||{}).s)||SECTIONS[0];
 const areaIdx=q=>AREAS.findIndex(a=>a.id===q.t);
@@ -807,31 +700,11 @@ function stats(list,pr=progress){const r={n:0,g:0,o:0,r:0,s:0,m:0,total:list.len
 const pctClass=p=>p==null?'n':p>=85?'g':p>=50?'o':'r';
 
 /* AI availability */
-(async()=>{
-  const ts=$('#topStatus');const to=$('#topOk');const tu=$('#topServerUrl');const tou=$('#topServerOkUrl');
-  tu.textContent=RECALL_SERVER;
-  try{
-    const r=await fetch(RECALL_SERVER+'/api/health');
-    if(r.ok){
-      aiAvail=true;aiState=imgLimit?'full':'text';
-      ts.hidden=true;to.hidden=false;
-      tou.textContent=RECALL_SERVER;
-      drawAI();if(current)renderQ();
-    }else{
-      aiAvail=false;aiState='off';
-      ts.hidden=false;to.hidden=true;
-      ts.textContent='NOT CONNECTED — Cannot reach Recall Lab server at '+RECALL_SERVER+'. Is the server running? Contact Mr Andradae.';
-    }
-  }catch(e){
-    aiAvail=false;aiState='off';
-    ts.hidden=false;to.hidden=true;
-    ts.textContent='NOT CONNECTED — Cannot reach server at '+RECALL_SERVER+'. Start run-server.bat on the server PC and check the IP. Contact Mr Andradae.';
-  }
-  drawAI();if(current)renderQ()
-})();
+(async()=>{try{sampleFn=await claude.use('sample');if(sampleFn){const l=await sampleFn.limits().catch(()=>null);imgLimit=!!(l&&l.images);imgMax=l&&l.images?l.images.maxCount:1}}catch(e){sampleFn=null}
+  aiAvail=!!sampleFn;aiState=!sampleFn?'off':(imgLimit?'full':'text');drawAI();if(current)renderQ()})();
 function drawAI(){const c=$('#aiChip');c.className='aichip '+aiState;
   $('#aiTxt').textContent={checking:'AI marking: checking…',full:'AI marking ready',text:'AI marking: typing only',off:'AI marking not available here'}[aiState];
-  $('#aiStatus').textContent={checking:'Checking Recall Lab server…',full:'Ready. AI marking via your C# server + Ollama.',text:'Ready for typed answers and hints, but handwriting images cannot be sent in this view. Type your answer instead.',off:'Not available. Check the server is running at '+RECALL_SERVER}[aiState]}
+  $('#aiStatus').textContent={checking:'Checking whether this page can reach Claude…',full:'Ready. You can mark typed and handwritten answers and ask for hints.',text:'Ready for typed answers and hints, but handwriting images cannot be sent in this view. Type your answer instead.',off:'Not available in this view. You still get hints from the question bank and can self-mark against the mark scheme.'}[aiState]}
 $('#aiChip').onclick=()=>{const h=$('#aiHelp');h.hidden=!h.hidden;$('#aiChip').setAttribute('aria-expanded',!h.hidden)};
 
 function tally(){
@@ -877,16 +750,9 @@ function finishPaper(){
 function qBlock(q){const d=el('div',{});if(q.g)d.append(el('div',{class:'gwrap'},graphSVG(q.g)),dataTable(q.g));return d}
 function renderPaper(){
   const v=$('#viewPaper');v.innerHTML='';
-  const pt=setupPrintTarget();
-  pt.innerHTML=`
-    <h1>Recall Lab — My Paper</h1>
-    <p style="font-size:12px;color:#555">Generated ${new Date().toLocaleString()}</p>
-    <p>Any question where you drop even one mark goes into your retry pool.</p>
-  `;
-  v.append(el('div',{class:'row',style:'margin-bottom:8px'},el('h2',{},'My Paper'),el('button',{class:'print-btn',onclick:()=>{pt.innerHTML+=v.innerHTML;printSection('Recall Lab — My Paper');pt.innerHTML=pt.innerHTML.split('<h1>Recall Lab — My Paper</h1>')[0];}},el('svg',{class:'print-icon',viewBox:'0 0 24 24'},el('path',{d:'M8 5v14h13V5h-7V3H8v2zM3 21h18v-2H3v2z'})),'Print paper')));
-  v.append(el('p',{class:'muted',style:'max-width:72ch'},'Any question where you drop even one mark goes into your retry pool. Once the pool holds 30 marks of questions, build a paper, learn the mark schemes, then try again. Questions you still drop marks on go into your next paper.'));
+  v.append(el('h2',{},'My Paper'),el('p',{class:'muted',style:'max-width:72ch'},'Any question where you drop even one mark goes into your retry pool. Once the pool holds 30 marks of questions, build a paper, learn the mark schemes, then try again. Questions you still drop marks on go into your next paper.'));
   if(lastFinished){const r=lastFinished,pct=Math.round(100*r.g/r.m);
-    const c=el('div',{class:'card'},el('h3',{},'Paper '+r.num+' finished'),el('div',{class:'score'},el('div',{class:'num '+(pct>=85?'cg':pct>=50?'co':'cr')},r.g+'/'+r.m),el('div',{class:'meter'},el('i',{style:'width:'+pct+'%'}))),el('span',{class:'pill'},pct+'%')));
+    const c=el('div',{class:'card'},el('h3',{},'Paper '+r.num+' finished'),el('div',{class:'score'},el('div',{class:'num '+(pct>=85?'cg':pct>=50?'co':'cr')},r.g+'/'+r.m),el('div',{class:'meter'},el('i',{style:`width:${pct}%`})),el('span',{class:'pill'},pct+'%')));
     const back=r.qs.filter(x=>x.g<x.m).length;
     c.append(el('p',{style:'margin-top:10px'},back?`${back} question${back>1?'s':''} still dropped marks and will go into your next paper. The rest are now green.`:'Full marks on every question. They are all green now.'));
     const ul=el('ul',{class:'pts'});r.qs.forEach(x=>{const q=Q.find(y=>y.id===x.id);if(!q)return;ul.append(el('li',{class:x.g>=x.m?'y':'n'},el('span',{class:'tick'},x.g>=x.m?'✓':'✗'),el('span',{},q.q,el('small',{},AREA[q.t].n+' · was '+(x.prev==null?'?':x.prev)+'/'+x.m+', now '+x.g+'/'+x.m))))});
@@ -894,7 +760,7 @@ function renderPaper(){
     v.append(c);return}
   if(!activePaper){
     const pl=pool().sort((a,b)=>areaIdx(a)-areaIdx(b)),pm=poolMarks();
-    const card=el('div',{class:'card'},el('h3',{},'Retry pool'),el('div',{class:'score'},el('div',{class:'num '+(pm>=PAPER_TARGET?'cg':'co')},String(pm)),el('div',{class:'meter'},el('i',{style:'width:'+Math.min(100,100*pm/PAPER_TARGET)+'%'})),el('span',{class:'pill'},'target '+PAPER_TARGET+' marks')));
+    const card=el('div',{class:'card'},el('h3',{},'Retry pool'),el('div',{class:'score'},el('div',{class:'num '+(pm>=PAPER_TARGET?'cg':'co')},String(pm)),el('div',{class:'meter'},el('i',{style:`width:${Math.min(100,100*pm/PAPER_TARGET)}%`})),el('span',{class:'pill'},'target '+PAPER_TARGET+' marks')));
     card.append(el('p',{style:'margin:10px 0'},pm>=PAPER_TARGET?'Your paper is ready to build.':pl.length?`${PAPER_TARGET-pm} more marks of questions needed. Keep practising: any question where you drop a mark lands here.`:'Nothing here yet. Answer questions in Exam Practice. Any question where you drop a mark lands here.'));
     const row=el('div',{class:'row'},el('button',{class:'btn primary',disabled:pm<PAPER_TARGET?'':null,onclick:()=>buildPaper()},'Build my paper'));
     if(pm<PAPER_TARGET&&pl.length)row.append(el('button',{class:'btn ghost',onclick:()=>buildPaper(true)},'Build a shorter paper now'));
@@ -968,7 +834,7 @@ function buildPad(){
 function padBlob(){return new Promise(res=>{const src=pad.c,o=document.createElement('canvas');o.width=src.width;o.height=src.height;const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(src,0,0);o.toBlob(b=>res(b),'image/png')})}
 
 /* AI calls */
-const ERR={not_granted:'The Recall Lab server is not reachable. Check it is running at '+RECALL_SERVER+'.',sampling_disabled:'AI marking is not available from this server. Use the self-mark option below.',rate_limited:'Too many requests just now. Wait a moment and try again.',image_rejected:'The handwriting image could not be read. Clear and rewrite, or type your answer.',session_expired:'Please reconnect to the server to use AI marking.',upstream_error:'Something went wrong reaching the marker. Try again.',invalid_json:'The marker replied in an unexpected format. Try again.',images_unavailable:'Handwriting marking is not available here. Type your answer instead.',refused:'The marker could not mark this answer. Try rewording it.'};
+const ERR={not_granted:'Claude access was not allowed for this page. Use the self-mark option below.',sampling_disabled:'AI marking is not available for this account. Use the self-mark option below.',rate_limited:'Too many requests just now. Wait a moment and try again.',image_rejected:'The handwriting image could not be read. Clear and rewrite, or type your answer.',session_expired:'Please sign in again to use AI marking.',upstream_error:'Something went wrong reaching the marker. Try again.',invalid_json:'The marker replied in an unexpected format. Try again.',images_unavailable:'Handwriting marking is not available here. Type your answer instead.',refused:'The marker could not mark this answer. Try rewording it.'};
 const errText=e=>ERR[e&&e.code]||'Something went wrong. Try again.';
 function schemeText(q){return q.ms.map((m,i)=>`${i+1}. ${m}`).join('\n')}
 function questionBlock(q){let s=`QUESTION (${q.m} marks, type: ${(CATS.find(c=>c.id===q.c)||{n:'question from student notes'}).n}, topic: ${(TOPICS.find(t=>t.id===q.t)||{n:'student notes'}).n}):\n${q.q}`;if(q.g)s+=`\nGRAPH DATA (${q.g.x} / ${q.g.y}): ${JSON.stringify(q.g.series)}${q.g.cats?' categories: '+q.g.cats.join(', '):''}`;if(q.a)s+=`\nCORRECT FINAL ANSWER: ${q.a}`;return s}
@@ -982,13 +848,9 @@ async function markAI(override){
   const q=current.q;let a;try{a=override?{text:override,images:null,empty:false}:await getAnswer()}catch(e){return showErr(errText(e))}
   if(a.empty)return showErr('Write or type an answer first.');
   current.busy=true;renderResult();
-  try{
-    let imgB64;if(a.images)imgB64=await imageToBase64(a.images);
-    const o=await serverJson('/api/ai/mark',{
-      question:q.q,markScheme:schemeText(q),answer:a.text,marks:q.m,cap:q.cap,image:imgB64
-    });
-    const marks=Math.max(0,Math.min(q.m,Math.round(+o.marks||0)));
-    current.result={marks,feedback:o.feedback,points:o.points,source:a.images?'handwriting':'typed'};current.busy=false;
+  const prompt=`You are a careful, kind examiner marking a Year 10-11 answer for Pearson Edexcel International GCSE Biology (4BI1). Follow normal mark scheme conventions: one mark per creditworthy point unless stated, accept equivalent wording and correct alternatives, do not credit vague or contradictory statements, respect any 'maximum' (cap) shown, and ignore spelling unless the meaning is unclear. For calculations give method marks and error carried forward. For 'Discuss' questions mark holistically against the indicative content using these levels: ${LEVELS} Never award more than ${q.m} marks.\n\n${questionBlock(q)}\n\nMARK SCHEME POINTS${q.cap?` (maximum ${q.cap} points can be credited)`:''}:\n${schemeText(q)}\n\nSTUDENT ANSWER:\n${a.text}\n${a.images?'\nThe student handwrote the answer; the image is attached. First transcribe it faithfully (do not correct it), then mark the transcription.':''}\n\nReply with ONLY JSON: {"transcription": string (the answer text as read; for typed answers repeat it), "marks": number, "points": [{"n": number matching the mark scheme list, "awarded": boolean, "evidence": "short quote from the answer or the reason it was missed"}], "feedback": "2-3 encouraging sentences with specific praise", "improve": ["up to 3 short, specific tips to gain more marks, without copying the mark scheme wording"], "hint": "one hint for a second attempt that does not state the missing points"}`;
+  try{const r=await sampleFn.json(prompt,{images:a.images||undefined,modelTier:'default',cache:false});
+    const marks=Math.max(0,Math.min(q.m,Math.round(+r.marks||0)));current.result={...r,marks,source:a.images?'handwriting':'typed'};current.busy=false;
     recordResult(q,marks,'ai');
   }catch(e){current.busy=false;current.result=null;showErr(errText(e))}
   renderResult();
@@ -996,52 +858,12 @@ async function markAI(override){
 async function hintAI(){
   const q=current.q;const lvl=current.hints.length+1;let a;try{a=await getAnswer()}catch(e){return showErr(errText(e))}
   current.busy=true;renderResult();
-  try{
-    let imgB64;if(a.images)imgB64=await imageToBase64(a.images);
-    const o=await serverJson('/api/ai/hint',{
-      question:q.q,markScheme:schemeText(q),answer:a.text,level:lvl,image:imgB64
-    });
-    current.hints.push(String(o.hint||'').slice(0,300));
-  }catch(e){showErr(errText(e))}
+  const prompt=`You are a supportive Biology teacher helping a Year 10-11 student revise for Edexcel International GCSE Biology. Give HINT NUMBER ${lvl} (1 = a gentle nudge about the topic or approach; 2 = more specific, name the idea to think about; 3 = point to the exact missing idea without writing the answer). Use what the student has written so far (if anything) to hint at what is missing or wrong. Never reveal the mark scheme or give full marking points. Maximum 30 words.\n\n${questionBlock(q)}\n\nMARK SCHEME (private, do not quote):\n${schemeText(q)}\n\nSTUDENT ANSWER SO FAR:\n${a.empty?'(nothing written yet)':a.text}\n${a.images?'\nThe handwritten answer is attached.':''}\n\nReply with ONLY JSON: {"hint": string}`;
+  try{const r=await sampleFn.json(prompt,{images:a.images||undefined,modelTier:'quick',cache:false});current.hints.push(String(r.hint||'').slice(0,300))}catch(e){showErr(errText(e))}
   current.busy=false;renderResult();
 }
 function showErr(m){current.err=m;renderResult()}
 function fallbackHint(){const q=current.q,n=current.hints.length;const hs=[q.h,'Key words to include: '+q.k.join(', ')+'.',q.f?'Formula: '+q.f:'Aim for '+q.ms.length+' separate points.'];current.hints.push(hs[Math.min(n,2)])}
-
-/* ===== Print functions ===== */
-function printQuestion(){
-  const q=current.q;
-  const pt=setupPrintTarget();
-  pt.innerHTML=`
-    <h1>${q.q}</h1>
-    <p style="font-size:12px;color:#555">${q.m} marks · ${(CATS.find(c=>c.id===q.c)||{n:''}).n} · ${(AREA[q.t]||{n:''}).n}</p>
-    <h2>Mark Scheme</h2>
-    <ol>${q.ms.map(m=>`<li>${m}</li>`).join('')}</ol>
-    ${q.cap?`<p><strong>Maximum ${q.cap} points can be credited.</strong></p>`:''}
-    ${q.a?`<p><strong>Final answer:</strong> ${q.a}</p>`:''}
-  `;
-  printSection('Recall Lab — Question');
-  pt.innerHTML='';
-}
-
-function printMarkedAnswer(){
-  const q=current.q;
-  const r=current.result;
-  if(!r)return;
-  const pt=setupPrintTarget();
-  const ansText=current.typed||'(handwritten answer - see transcription above)';
-  pt.innerHTML=`
-    <h1>${q.q}</h1>
-    <p style="font-size:12px;color:#555">${r.marks}/${q.m} marks · AI marked</p>
-    <p><strong>Feedback:</strong> ${r.feedback||''}</p>
-    <h2>Mark Scheme Points</h2>
-    <ol>${(r.points||[]).map((p,i)=>{const m=q.ms[(p.n||0)-1];return `<li><strong>${p.awarded?'✓':'✗'}</strong> ${m||''} ${p.evidence?'<em>('+p.evidence+')</em>':''}</li>`}.join('')}</ol>
-    ${r.transcription?`<h2>Handwriting Transcription</h2><p>${r.transcription}</p>`:''}
-    <h2>Your Answer</h2><p>${ansText}</p>
-  `;
-  printSection('Recall Lab — Marked Answer');
-  pt.innerHTML='';
-}
 
 function renderQ(){
   const q=current.q,box=$('#examQ');box.innerHTML='';
@@ -1060,8 +882,7 @@ function renderQ(){
   const act=el('div',{class:'row',style:'margin-top:12px'},
     el('button',{class:'btn primary',id:'markBtn',onclick:()=>markAI()},'Mark my answer'),
     el('button',{class:'btn',id:'hintBtn',onclick:()=>aiAvail?hintAI():(fallbackHint(),renderResult())},'Give me a hint'),
-    el('button',{class:'btn ghost',onclick:()=>{current.showScheme=!current.showScheme;renderResult()}},'Mark scheme & self-mark'),
-    el('button',{class:'print-btn',onclick:printQuestion},el('svg',{class:'print-icon',viewBox:'0 0 24 24'},el('path',{d:'M8 5v14h13V5h-7V3H8v2zM3 21h18v-2H3v2z'})),'Print question')));
+    el('button',{class:'btn ghost',onclick:()=>{current.showScheme=!current.showScheme;renderResult()}},'Mark scheme & self-mark'));
   card.append(act,el('div',{id:'resultArea'}));box.append(card);
   if(aiAvail===false)card.insertBefore(el('div',{class:'banner'},'AI marking is not available in this view, so hints come from the question bank and you can self-mark against the mark scheme.'),tabs);
   $('#markBtn').disabled=aiAvail===false;
@@ -1074,7 +895,7 @@ function renderResult(){
   if(current.hints.length){const h=el('div',{class:'hints'});current.hints.forEach((t,i)=>h.append(el('div',{class:'hint'},el('strong',{},'Hint '+(i+1)+': '),t)));area.append(h)}
   const r=current.result;
   if(r){const box=el('div',{class:'result'});
-    box.append(el('div',{class:'score'},el('div',{class:'num '+scol(r.marks,q.m)},r.marks+'/'+q.m),el('div',{class:'meter'},el('i',{style:'width:'+(100*r.marks/q.m)+'%'})),el('span',{class:'pill'},'AI mark (guide)')));
+    box.append(el('div',{class:'score'},el('div',{class:'num '+scol(r.marks,q.m)},r.marks+'/'+q.m),el('div',{class:'meter'},el('i',{style:`width:${100*r.marks/q.m}%`})),el('span',{class:'pill'},'AI mark (guide)')));
     if(r.feedback)box.append(el('p',{},r.feedback));
     if(!q.custom)box.append(el('p',{class:'note',style:'margin-top:0'},r.marks>=q.m?'Full marks: this question is now green.':'This question is now '+(r.marks>0?'orange':'red')+' and is in your retry pool (My Paper tab).'));
     if(current.result.source==='handwriting'&&r.transcription){const tb=el('div',{class:'card',style:'background:var(--surface2)'},el('h3',{},'What the marker read from your handwriting'),el('p',{class:'muted',style:'font-size:13px'},'If this does not match what you wrote, fix it and mark again.'));const ta=el('textarea',{style:'min-height:90px'});ta.value=r.transcription;tb.append(ta,el('button',{class:'btn',style:'margin-top:8px',onclick:()=>markAI(ta.value.trim())},'Mark the corrected text'));box.append(tb)}
@@ -1082,9 +903,8 @@ function renderResult(){
     if(ul.children.length){box.append(el('h3',{},'Mark scheme points'),ul)}
     if(r.improve&&r.improve.length){box.append(el('div',{},el('h3',{},'To gain more marks'),el('ul',{style:'margin:0;padding-left:20px'},...r.improve.map(t=>el('li',{},t)))))}
     if(r.hint&&r.marks<q.m)box.append(el('div',{class:'hint'},el('strong',{},'Hint for another go: '),r.hint));
-    box.append(el('button',{class:'print-btn',style:'margin-top:10px',onclick:printMarkedAnswer},el('svg',{class:'print-icon',viewBox:'0 0 24 24'},el('path',{d:'M8 5v14h13V5h-7V3H8v2zM3 21h18v-2H3v2z'})),'Print marked answer')));
     area.append(box)}
-  if(current.showScheme){const sm=el('div',{class:'card selfmark',style:'margin-top:14px'});sm.append(el('h3',{},'Mark scheme'),el('p',{class:'muted',style:'font-size:13px'},q.cap?'Tick the points you included (maximum '+q.cap+').':'Tick the points you included.'));
+  if(current.showScheme){const sm=el('div',{class:'card selfmark',style:'margin-top:14px'});sm.append(el('h3',{},'Mark scheme'),el('p',{class:'muted',style:'font-size:13px'},q.cap?`Tick the points you included (maximum ${q.cap}).`:'Tick the points you included.'));
     if(q.a)sm.append(el('p',{},el('strong',{},'Answer: '),q.a));
     const tot=el('div',{class:'pill hl',style:'margin-top:8px'});const upd=()=>{let n=Object.values(current.self).filter(Boolean).length;if(q.cap)n=Math.min(n,q.cap);n=Math.min(n,q.m);tot.textContent='Self-mark: '+n+'/'+q.m;return n};
     q.ms.forEach((m,i)=>{const cb=el('input',{type:'checkbox'});cb.checked=!!current.self[i];cb.onchange=()=>{current.self[i]=cb.checked;upd()};sm.append(el('label',{},cb,el('span',{},m)))});
@@ -1101,12 +921,11 @@ function localCoverQ(){
   const n=Math.max(1,cover.regions.length);return{id:'cr'+(++crN),custom:true,t:'',c:'notes',m:n,q:'Write down, in your own words, the key facts that were in each of the '+n+' highlighted box'+(n>1?'es':'')+' of your notes. Then uncover the boxes and tick what you included.',ms:Array.from({length:n},(_,i)=>'Box '+(i+1)+': the key facts recalled accurately'),h:'Picture where each box was on the page.',k:[]}}
 $('#askQ').onclick=async()=>{
   const msg=$('#askMsg'),b=$('#askQ');msg.textContent='';
-  if(!aiAvail||!imgLimit){openCustom(localCoverQ());return}
+  if(!sampleFn||!imgLimit){openCustom(localCoverQ());return}
   b.disabled=true;msg.textContent='Reading your highlighted notes…';
   try{const blobs=await regionBlobs();
-    const b64s=await imagesToBase64(blobs);
-    const topic=cover.topic||'your notes';
-    const r=await serverJson('/api/ai/question',{topic:topic,images:b64s});
+    const prompt=`You are a Biology teacher. The attached image(s) are sections of a Year 10-11 student's handwritten revision notes for Pearson Edexcel International GCSE Biology (4BI1). They have just tried to memorise these sections. Write ONE exam-style question worth 2 to 4 marks, using a command word such as State, Describe or Explain, that tests the key content shown. It must not be answerable by copying a sentence verbatim. Also write a mark scheme: one point per mark, using correct biology (correct the notes if they contain an error). Reply with ONLY JSON: {"question": string, "marks": number, "points": [string], "hint": string, "keywords": [string]}`;
+    const r=await sampleFn.json(prompt,{images:blobs,modelTier:'default',cache:false});
     const pts=(r.points||[]).map(String).filter(Boolean);const m=Math.max(1,Math.min(6,Math.round(+r.marks||pts.length)));
     if(!r.question||!pts.length)throw{code:'invalid_json'};
     openCustom({id:'cr'+(++crN),custom:true,t:'',c:'notes',m:Math.min(m,pts.length),q:String(r.question),ms:pts,cap:Math.min(m,pts.length),h:String(r.hint||'Think about the key idea in your highlighted notes.'),k:(r.keywords||[]).map(String)});
@@ -1146,22 +965,17 @@ function ragCounts(aid){const c={r:0,a:0,g:0,u:0};(SPEC[aid]||[]).forEach((_,i)=
 const specOpen=new Set(['1']);let specFilter='all';
 function renderSpec(){
   const v=$('#viewSpec');v.innerHTML='';
-  const pt=setupPrintTarget();
-  pt.innerHTML=`
-    <h1>Recall Lab — Spec Check</h1>
-    <p style="font-size:12px;color:#555">Generated ${new Date().toLocaleString()}</p>
-  `;
-  v.append(el('div',{class:'row',style:'margin-bottom:8px'},el('h2',{},'Spec Check'),el('button',{class:'print-btn',onclick:()=>{pt.innerHTML+=v.innerHTML;printSection('Recall Lab — Spec Check');pt.innerHTML=pt.innerHTML.split('<h1>Recall Lab — Spec Check</h1>')[0];}},el('svg',{class:'print-icon',viewBox:'0 0 24 24'},el('path',{d:'M8 5v14h13V5h-7V3H8v2zM3 21h18v-2H3v2z'})),'Print spec ratings')));
-  v.append(el('p',{class:'muted',style:'max-width:72ch'},'Rate how confident you feel about each point. Red means not yet, Amber means getting there, Green means confident. Rate honestly: your ratings sit next to your quiz scores on the garden in My Progress, so you can spot where you feel more or less sure than your answers show. Rating is optional.'));
+  const tot={r:0,a:0,g:0,u:0};AREAS.forEach(a=>{const c=ragCounts(a.id);for(const k in tot)tot[k]+=c[k]});const N=tot.r+tot.a+tot.g+tot.u;
+  v.append(el('h2',{},'Spec Check'),el('p',{class:'muted',style:'max-width:72ch'},'Rate how confident you feel about each point. Red means not yet, Amber means getting there, Green means confident. Rate honestly: your ratings sit next to your quiz scores on the garden in My Progress, so you can spot where you feel more or less sure than your answers show. Rating is optional.'));
   const top=el('div',{class:'card'},el('div',{class:'row',style:'justify-content:space-between'},el('strong',{},`${N-tot.u} of ${N} points rated`),el('span',{class:'stat'},el('span',{class:'cr'},'Red '+tot.r),' · ',el('span',{class:'co'},'Amber '+tot.a),' · ',el('span',{class:'cg'},'Green '+tot.g))),
-    el('div',{class:'stack'},el('i',{class:'g',style:'width:'+(100*tot.g/N)+'%'}),el('i',{class:'o',style:'width:'+(100*tot.a/N)+'%'}),el('i',{class:'r',style:'width:'+(100*tot.r/N)+'%'})));
+    el('div',{class:'stack'},el('i',{class:'g',style:`width:${100*tot.g/N}%`}),el('i',{class:'o',style:`width:${100*tot.a/N}%`}),el('i',{class:'r',style:`width:${100*tot.r/N}%`})));
   const fs=el('div',{class:'seg',style:'margin-top:10px',role:'group','aria-label':'Show points'});
   [['all','All'],['u','Not rated'],['r','Red'],['a','Amber'],['g','Green']].forEach(([k,l])=>fs.append(el('button',{type:'button','aria-pressed':String(specFilter===k),onclick:()=>{specFilter=k;renderSpec()}},l,el('span',{class:'n'},String(k==='all'?N:tot[k])))));
   top.append(fs);v.append(top);
   SECTIONS.forEach(sc=>{
     const as=AREAS.filter(a=>a.s===sc.id),c={r:0,a:0,g:0,u:0};as.forEach(a=>{const x=ragCounts(a.id);for(const k in c)c[k]+=x[k]});const n=c.r+c.a+c.g+c.u;
     const d=el('details',{class:'spec-sec'});if(specOpen.has(sc.id))d.open=true;d.addEventListener('toggle',()=>{d.open?specOpen.add(sc.id):specOpen.delete(sc.id)});
-    d.append(el('summary',{},'Section '+sc.id+': '+sc.n,el('div',{class:'stack'},el('i',{class:'g',style:'width:'+(100*c.g/n)+'%'}),el('i',{class:'o',style:'width:'+(100*c.a/n)+'%'}),el('i',{class:'r',style:'width:'+(100*c.r/n)+'%'}))));
+    d.append(el('summary',{},'Section '+sc.id+': '+sc.n,el('div',{class:'stack'},el('i',{class:'g',style:`width:${100*c.g/n}%`}),el('i',{class:'o',style:`width:${100*c.a/n}%`}),el('i',{class:'r',style:`width:${100*c.r/n}%`}))));
     as.forEach(a=>{
       const ar=el('div',{class:'spec-area'}),qs=Q.filter(q=>q.t===a.id),s=stats(qs),rs=ragScore(a.id);
       ar.append(el('h3',{},a.n,el('span',{class:'pill st-'+(s.pct==null?'n':pctClass(s.pct))},s.pct==null?'quiz: not tried':'quiz '+Math.round(s.pct)+'%'),el('span',{class:'pill st-'+(rs==null?'n':ragCls(rs))},rs==null?'self: not rated':'self '+Math.round(rs*100)+'%')));
@@ -1180,7 +994,7 @@ function renderSpec(){
 
 /* ---------------- Progress: the Biology Tree ---------------- */
 let confirmReset=false,gSel=null;
-function bar(s){const t=s.total||1;return el('div',{class:'stack'},el('i',{class:'g',style:'width:'+(100*s.g/t)+'%'}),el('i',{class:'o',style:'width:'+(100*s.o/t)+'%'}),el('i',{class:'r',style:`width:${100*s.r/t}%`}))}
+function bar(s){const t=s.total||1;return el('div',{class:'stack'},el('i',{class:'g',style:`width:${100*s.g/t}%`}),el('i',{class:'o',style:`width:${100*s.o/t}%`}),el('i',{class:'r',style:`width:${100*s.r/t}%`}))}
 function goExam(sec,area,cat){filt={sec:sec||'all',area:area||'all',cat:cat||'all',st:'all'};showTab('exam')}
 function streakOf(lg){const days=new Set(lg.map(l=>{const d=new Date(l.t);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()}));let n=0;const d=new Date();const key=x=>x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate();if(!days.has(key(d)))d.setDate(d.getDate()-1);while(days.has(key(d))){n++;d.setDate(d.getDate()-1)}return n}
 function areaInfo(a){const qs=Q.filter(q=>q.t===a.id),s=stats(qs),rs=ragScore(a.id),cls=pctClass(s.pct);
@@ -1243,22 +1057,6 @@ function summaryText(){const o=stats(Q);let t=`Recall Lab progress for ${me?me.n
   if(papers.length)t+='Papers: '+papers.map(p=>`#${p.num} ${Math.round(100*p.g/p.m)}%`).join(', ');return t}
 function renderProg(){
   const v=$('#viewProg');v.innerHTML='';const all=stats(Q);
-  const pt=setupPrintTarget();
-  pt.innerHTML=`
-    <h1>Recall Lab — Progress Summary</h1>
-    <p style="font-size:12px;color:#555">Generated ${new Date().toLocaleString()}</p>
-    <h2>Overview</h2>
-    <p>Questions tried: ${all.n}/${all.total}</p>
-    <p>Latest marks: ${all.pct==null?'-':Math.round(all.pct)+'%'}</p>
-    <p>Green / Orange / Red: ${all.g} / ${all.o} / ${all.r}</p>
-    <p>Retry pool: ${poolMarks()} marks</p>
-    <p>Papers done: ${papers.length}</p>
-    <h2>By Section</h2>
-    ${SECTIONS.map(sc=>{const s=stats(Q.filter(q=>secOf(q).id===sc.id));return `<div style="border:1px solid #000;padding:8px;margin:8px 0"><strong>Section ${sc.id}: ${sc.n}</strong><br>${s.pct==null?'Not started':Math.round(s.pct)+'%'} (${s.n}/${s.total} tried)</div>`}).join('')}
-    <h2>By Specification Area</h2>
-    ${AREAS.map(a=>{const s=stats(Q.filter(q=>q.t===a.id)),r=ragScore(a.id);return `<div style="border:1px solid #000;padding:8px;margin:8px 0"><strong>${a.n}</strong><br>Quiz: ${s.pct==null?'not tried':Math.round(s.pct)+'%'} | Self: ${r==null?'not rated':Math.round(r*100)+'%'} | ${s.n}/${s.total} tried</div>`}).join('')}
-  `;
-  v.append(el('div',{class:'row',style:'margin-top:8px'},el('button',{class:'print-btn',onclick:()=>printSection('Recall Lab Progress Summary')},el('svg',{class:'print-icon',viewBox:'0 0 24 24'},el('path',{d:'M8 5v14h13V5h-7V3H8v2zM3 21h18v-2H3v2z'})),'Print progress summary')));
   v.append(el('h2',{},'My Progress'),el('p',{class:'muted',style:'max-width:72ch'},'Your tree grows as you answer. Green means full marks, orange means some marks dropped, red means no marks. Area results use the average of your latest scores: green 85% and above, orange 50 to 84%, red below 50%.'));
   renderGradeCard(v);
   const gw=el('div',{style:'margin-top:14px'});renderGarden(gw);v.append(gw);
@@ -1297,29 +1095,6 @@ function renderProg(){
   const copy=async(t)=>{try{await navigator.clipboard.writeText(t);msg.textContent='Copied.'}catch(e){ta.value=t;ta.hidden=false;ta.select();msg.textContent='Select and copy the text below.'}};
   sh.append(el('div',{class:'row'},el('button',{class:'btn primary',onclick:()=>copy(encodeCode(summaryOf(progress,papers,log,rag,me||{name:'',cls:''},target)))},'Copy my progress code'),el('button',{class:'btn',onclick:()=>copy(summaryText())},'Copy a readable summary'),msg),ta);v.append(sh);
   renderBackupCard(v);
-  /* ---- Quick reference cheat sheet ---- */
-  const qr=el('div',{class:'card',style:'margin-top:14px'},el('h3',{},'Quick reference — key formulas & definitions'));
-  const qrGrid=el('div',{style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px'});
-  const qrItems=[
-    ['Magnification','image size ÷ actual size (same units)'],
-    ['Percentage change','(final − original) ÷ original × 100'],
-    ['Rate of reaction','amount produced ÷ time'],
-    ['Surface area : volume (cube)','6×side² : side³'],
-    ['Energy from food','mass of water × 4.2 × temperature change'],
-    ['Cardiac output','stroke volume × heart rate'],
-    ['Efficiency','energy out ÷ energy in × 100'],
-    ['Mark-release-recapture','(first sample × second sample) ÷ marked in recapture'],
-    ['Diffusion','net movement high → low concentration'],
-    ['Osmosis','water moves across partially permeable membrane'],
-    ['Aerobic respiration','glucose + oxygen → CO₂ + water + energy (mitochondria)'],
-    ['Photosynthesis','CO₂ + water → glucose + oxygen (chloroplasts, light)'],
-    ['Hardy-Weinberg (basic)','p² + 2pq + q² = 1  ·  p + q = 1'],
-    ['Carbon cycle','photosynthesis removes CO₂; respiration/combustion return it'],
-    ['Nitrogen cycle','decomposers → nitrifying → denitrifying bacteria'],
-  ];
-  qrItems.forEach(([t,d])=>qrGrid.append(el('div',{style:'border:1px solid var(--line);border-radius:8px;padding:8px 10px'},el('div',{style:'font-weight:600;font-size:13px'},t),el('div',{style:'font-size:12px;color:var(--muted);margin-top:3px'},d))));
-  qr.append(qrGrid);
-  v.append(qr);
   v.append(el('div',{class:'row',style:'margin-top:16px'},el('button',{class:'btn danger ghost',onclick:()=>{if(!confirmReset){confirmReset=true;renderProg();return}confirmReset=false;progress={};papers=[];log=[];rag={};target=null;activePaper=null;['progress','papers','log','rag','activePaper','target'].forEach(k=>store.del(k));tally();renderProg()}},confirmReset?'Tap again to erase all my progress':'Reset all my progress')));
 }
 
@@ -1340,56 +1115,6 @@ function decodeCode(t){try{t=String(t).trim();const i=t.indexOf('RL1.');if(i<0)r
 function localSummaries(){return profiles.filter(p=>p.kind!=='t').map(p=>{const k=PF(p.id);return{src:'device',pid:p.id,sum:summaryOf(k.get('progress',{}),k.get('papers',[]),k.get('log',[]),k.get('rag',{}),p,k.get('target',null)),hasPin:!!p.pin}})}
 
 function updateChip(){if(!me)return;$('#userAv').textContent=me.av||'🌱';$('#userName').textContent=me.name;$('#tabTeacher').hidden=me.kind!=='t'}
-/* ===== Microsoft Entra ID (Azure AD) auth ===== */
-function msLogin(){
-  if(!MS_AUTH.clientId||MS_AUTH.clientId==='CHANGE_TO_YOUR_AZURE_CLIENT_ID'){
-    alert('Microsoft auth is not configured. Ask Mr Andradae to set up Azure AD app registration and update clientId/tenantId in the page.');
-    return;
-  }
-  const scope='openid profile email';
-  const authUrl=`https://login.microsoftonline.com/${MS_AUTH.tenantId}/oauth2/v2.0/authorize`+
-    `?client_id=${encodeURIComponent(MS_AUTH.clientId)}`+
-    `&response_type=id_token`+
-    `&redirect_uri=${encodeURIComponent(MS_AUTH.redirectUri)}`+
-    `&scope=${encodeURIComponent(scope)}`+
-    `&response_mode=fragment`+
-    `&state=recalllab`;
-  // Open Microsoft login in a popup
-  const w=window.open(authUrl,'_blank','width=500,height=600');
-  const timer=setInterval(()=>{
-    try{if(w.closed){clearInterval(timer);checkMsToken();}}catch(e){}
-  },1000);
-  setTimeout(()=>clearInterval(timer),120000);
-}
-function checkMsToken(){
-  const hash=window.location.hash;
-  if(hash&&hash.includes('id_token')){
-    const params=new URLSearchParams(hash.substring(1));
-    const idToken=params.get('id_token');
-    if(idToken){
-      // Decode JWT payload (without verification - client-side only, for display)
-      try{
-        const payload=JSON.parse(atob(idToken.split('.')[1]));
-        const msUser={
-          id:'ms'+payload.oid||payload.sub,
-          kind:'p',
-          name:payload.name||payload.preferred_username||'Microsoft User',
-          cls:payload.groups?payload.groups.join(', '):'',
-          av:'🔐',
-          pin:'',
-          made:Date.now()
-        };
-        // Store Microsoft user in local storage under a special key
-        try{localStorage.setItem('recalllab:msuser',JSON.stringify(msUser));}catch(e){}
-        signIn(msUser);
-      }catch(e){alert('Could not read Microsoft login token. Contact Mr Andradae.')}
-    }
-    window.location.hash='';
-  }
-}
-/* Check for Microsoft token on page load (in case of redirect) */
-(function(){if(window.location.hash&&window.location.hash.includes('id_token')){checkMsToken();}})();
-
 function signIn(p){me=p;store=PF(p.id);try{sessionStorage.setItem('recalllab:sess',p.id)}catch(e){}
   loadState();updateChip();$('#login').hidden=true;$('#app').hidden=false;document.body.style.overflow='';
   cover.topic='';$('#topicIn').value='';setQStat('When a box covers, a question about what was under it appears on the box. With AI marking the question is written from your notes and the page topic. Without it you get a recall prompt and check yourself.');
@@ -1405,13 +1130,12 @@ function renderLogin(view,arg){
   const pups=profiles.filter(p=>p.kind!=='t'),teacher=profiles.find(p=>p.kind==='t');
   const storageOK=(()=>{try{localStorage.setItem('recalllab:t','1');localStorage.removeItem('recalllab:t');return true}catch(e){return false}})();
   if(!storageOK&&view==='home')box.append(el('div',{class:'banner'},'This view cannot save progress between visits, so it will be lost when you close the page. You can still revise. Use Save backup file in My Progress before you leave, and Restore from a backup next time.'));
-  const privacy=el('p',{class:'note'},'Your progress is saved on this device only. Nothing is uploaded unless you use AI marking, which sends your answer to your own Recall Lab server + Ollama. Your teacher can see your progress only if you send them your progress code, or if you share this device.');
-const helpBox=el('div',{class:'card',style:'margin-top:12px'},el('h3',{},'Help & support'),el('p',{class:'muted',style:'font-size:13px;margin:0 0 8px'},'Having problems? Contact <strong>Mr Andradae</strong> for help with the Recall Lab server, AI marking, or anything else.'),el('p',{class:'muted',style:'font-size:13px;margin:0'},'Server URL: <code style="font-size:12px;word-break:break-all">'+RECALL_SERVER+'</code>'));
+  const privacy=el('p',{class:'note'},'Your progress is saved on this device only. Nothing is uploaded unless you use AI marking, which sends the answer you submit to Claude. Your teacher can see your progress only if you send them your progress code, or if you share this device.');
   if(view==='home'){
     head('Recall Lab','Edexcel IGCSE Biology revision. Who is revising today?');
     if(pups.length){const g=el('div',{class:'pfs'});pups.forEach(p=>g.append(el('button',{class:'pf',type:'button',onclick:()=>p.pin?renderLogin('pin',p.id):signIn(p)},el('span',{class:'av'},p.av||'🌱'),el('span',{},p.name),el('small',{},(p.cls||'')+(p.pin?' 🔒':'')))));box.append(g)}
     else box.append(el('p',{class:'muted'},'No one has signed in on this device yet.'));
-    box.append(el('div',{class:'row'},el('button',{class:'btn primary',onclick:()=>renderLogin('new')},pups.length?'I am new here':'Create my profile'),el('button',{class:'btn',onclick:()=>renderLogin('restore')},'Restore from a backup'),el('button',{class:'btn ghost',onclick:()=>renderLogin(teacher?'tpin':'tnew')},'Teacher sign-in'),el('button',{class:'btn',onclick:msLogin,style:'background:#0078d4;color:#fff;border:none'},'Sign in with Microsoft')),privacy)}
+    box.append(el('div',{class:'row'},el('button',{class:'btn primary',onclick:()=>renderLogin('new')},pups.length?'I am new here':'Create my profile'),el('button',{class:'btn',onclick:()=>renderLogin('restore')},'Restore from a backup'),el('button',{class:'btn ghost',onclick:()=>renderLogin(teacher?'tpin':'tnew')},'Teacher sign-in')),privacy)}
   else if(view==='new'){
     head('Create your profile','Type your first name and tap Start. Everything else is optional.');
     const f=el('div',{class:'form'});const err=el('p',{class:'err',role:'alert'});
@@ -1428,7 +1152,7 @@ const helpBox=el('div',{class:'card',style:'margin-top:12px'},el('h3',{},'Help &
       if(pin.value&&!/^\d{4,6}$/.test(pin.value))return err.textContent='A PIN must be 4 to 6 digits, or leave it empty.';
       if(profiles.some(p=>p.kind!=='t'&&p.name.toLowerCase()===n.toLowerCase()&&(p.cls||'').toLowerCase()===c.toLowerCase()))return err.textContent='That name is already on this device. Go back and choose it from the list.';
       const p={id:'u'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),kind:'p',name:n,cls:c,av:(f.querySelector('input[name=av]:checked')||{}).value||'🌱',pin:pin.value?hashPin(pin.value):'',made:Date.now()};profiles.push(p);saveProfiles();if(tsel.value)PF(p.id).set('target',+tsel.value);signIn(p)};
-    wire(f);box.append(f,privacy,helpBox);setTimeout(()=>name.focus(),50)}
+    wire(f);box.append(f,privacy);setTimeout(()=>name.focus(),50)}
   else if(view==='pin'||view==='tpin'){
     const p=view==='pin'?profiles.find(x=>x.id===arg):profiles.find(x=>x.kind==='t');if(!p)return renderLogin('home');
     head(view==='pin'?'Hello, '+p.name:'Teacher sign-in',view==='pin'?'Enter your PIN.':'Enter your passcode.');
@@ -1546,7 +1270,8 @@ function applyBackup(b){
   signIn(p);return null}
 async function saveBackupFile(msgEl){
   const text=JSON.stringify(backupObj()),fn='RecallLab-'+me.name.replace(/[^A-Za-z0-9]+/g,'_')+'-'+new Date().toISOString().slice(0,10)+'.json';
-  try{const a=el('a',{href:URL.createObjectURL(new Blob([text],{type:'application/json'})),download:fn});document.body.append(a);a.click();a.remove();store.set('lastBackup',Date.now());msgEl.textContent='Backup downloaded.'}catch(e){msgEl.textContent='Could not save a file here. Use Copy backup text instead.'}}
+  try{const dl=await claude.use('downloads');if(dl){await dl.save({filename:fn,data:text});store.set('lastBackup',Date.now());msgEl.textContent='Backup saved.';return}}catch(e){if(e&&e.code==='declined'){msgEl.textContent='Not saved.';return}}
+  try{const a=el('a',{href:URL.createObjectURL(new Blob([text],{type:'application/json'})),download:fn});document.body.append(a);a.click();a.remove();store.set('lastBackup',Date.now());msgEl.textContent='Backup downloaded. Keep it somewhere safe, such as your school drive.'}catch(e){msgEl.textContent='Could not save a file here. Use Copy backup text instead.'}}
 function renderBackupCard(v){
   const lb=store.get('lastBackup',0),n=stats(Q).n,stale=n>=5&&(!lb||Date.now()-lb>7*864e5);
   const c=el('div',{class:'card',style:'margin-top:14px'+(stale?';border-color:var(--orange)':'')},el('h3',{},'Keep my progress safe'));
